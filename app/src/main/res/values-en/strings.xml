@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Library</string>
+    <string name="oduy_kimlik">BPR251 Homework 2 | Mehmet Cem Erkan | 250053439</string>
+    <string name="tumu">All</string>
+    <string name="kitap_ekle">Add Book</string>
+    <string name="ozet_metni">%1$d books · %2$d read · %3$d pages read</string>
+    <string name="bos_liste">No books found in this selection.</string>
+    <string name="henuz_baslanmadi">Not started yet</string>
+    <string name="sayfa_durumu">%1$d / %2$d pages (%%%3$d)</string>
+    <string name="okundu_durumu">✓ Read</string>
+    <string name="durum_baslamaya_ne_dersin">How about starting?</string>
+    <string name="durum_guzel_gidiyor">Going well</string>
+    <string name="durum_yariyi_gectin">More than halfway</string>
+    <string name="durum_tebrikler_bitirdin">Congratulations, finished!</string>
+    <string name="okunan_sayfa_label">Read Pages</string>
+    <string name="guncelle">Update</string>
+    <string name="hata_gecersiz_sayfa">Please enter a valid number between 0 and %1$d.</string>
+    <string name="puan_ver">Rate (Finished books only):</string>
+    <string name="paylas">Share</string>
+    <string name="sil">Delete</string>
+    <string name="kitap_bulunamadi">Book not found</string>
+    <string name="kitap_adi">Book Title</string>
+    <string name="yazar_adi">Author</string>
+    <string name="sayfa_sayisi">Page Count</string>
+    <string name="tur_secin">Select Genre:</string>
+    <string name="kaydet">Save</string>
+    <string name="hata_sayfa_aralik">Page count must be between 1 and 5000.</string>
+    <string name="paylas_metin">I am reading %1$s - %2$s!</string>
+    <string name="geri">Back</string>
+    <string name="detay_baslik">Book Details</string>
+    <string name="yeni_kitap_baslik">Add New Book</string>
+</resources>

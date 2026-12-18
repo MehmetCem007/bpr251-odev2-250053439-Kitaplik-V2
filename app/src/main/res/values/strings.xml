@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kitaplığım</string>
+    <string name="oduy_kimlik">BPR251 Ödev 2 | Mehmet Cem Erkan | 250053439</string>
+    <string name="tumu">Tümü</string>
+    <string name="kitap_ekle">Kitap Ekle</string>
+    <string name="ozet_metni">%1$d kitap · %2$d okundu · %3$d sayfa okundu</string>
+    <string name="bos_liste">Bu seçimde kitap yok.</string>
+    <string name="henuz_baslanmadi">Henüz başlanmadı</string>
+    <string name="sayfa_durumu">%1$d / %2$d sayfa (%%%3$d)</string>
+    <string name="okundu_durumu">✓ Okundu</string>
+    <string name="durum_baslamaya_ne_dersin">Başlamaya ne dersin?</string>
+    <string name="durum_guzel_gidiyor">Güzel gidiyor</string>
+    <string name="durum_yariyi_gectin">Yarıyı geçtin</string>
+    <string name="durum_tebrikler_bitirdin">Tebrikler, bitirdin!</string>
+    <string name="okunan_sayfa_label">Okunan Sayfa</string>
+    <string name="guncelle">Güncelle</string>
+    <string name="hata_gecersiz_sayfa">Lütfen 0 ile %1$d arasında geçerli bir sayı girin.</string>
+    <string name="puan_ver">Puan Ver (Sadece bitmiş kitaplar):</string>
+    <string name="paylas">Paylaş</string>
+    <string name="sil">Sil</string>
+    <string name="kitap_bulunamadi">Kitap bulunamadı</string>
+    <string name="kitap_adi">Kitap Adı</string>
+    <string name="yazar_adi">Yazar Adı</string>
+    <string name="sayfa_sayisi">Sayfa Sayısı</string>
+    <string name="tur_secin">Tür Seçin:</string>
+    <string name="kaydet">Kaydet</string>
+    <string name="hata_sayfa_aralik">Sayfa sayısı 1 ile 5000 arasında olmalıdır.</string>
+    <string name="paylas_metin">%1$s - %2$s kitabını okuyorum!</string>
+    <string name="geri">Geri</string>
+    <string name="detay_baslik">Kitap Detayı</string>
+    <string name="yeni_kitap_baslik">Yeni Kitap Ekle</string>
+</resources>
