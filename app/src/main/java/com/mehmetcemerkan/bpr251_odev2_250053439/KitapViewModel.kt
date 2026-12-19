@@ -1,82 +1,168 @@
 package com.mehmetcemerkan.bpr251_odev2_250053439
 
+import android.app.Application
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.mehmetcemerkan.bpr251_odev2_250053439.ag.AgIstemcisi
+import com.mehmetcemerkan.bpr251_odev2_250053439.ag.AramaDurumu
+import com.mehmetcemerkan.bpr251_odev2_250053439.veri.AyarDeposu
+import com.mehmetcemerkan.bpr251_odev2_250053439.veri.KitapKaydi
+import com.mehmetcemerkan.bpr251_odev2_250053439.veri.KitaplikVeritabaniNesnesi
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.serialization.SerializationException
+import retrofit2.HttpException
+import java.io.IOException
 
-class KitapViewModel : ViewModel() {
+class KitapViewModel(application: Application) : AndroidViewModel(application) {
 
-    val kitaplar = mutableStateListOf<Kitap>()
-    var seciliTur by mutableStateOf("Tümü")
+    private val db = KitaplikVeritabaniNesnesi.veritabaniGetir(application)
+    private val dao = db.kitapDao()
+    private val ayarDeposu = AyarDeposu(application)
+
+    val seciliTurFlow: StateFlow<String> = ayarDeposu.seciliTurFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = "Tümü"
+        )
+
+    val tumKitaplarFlow: StateFlow<List<KitapKaydi>> = dao.tumKitaplariGetir()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList()
+        )
+
+    val filtrelenmisKitaplarFlow: StateFlow<List<KitapKaydi>> = combine(
+        dao.tumKitaplariGetir(),
+        seciliTurFlow
+    ) { liste, tur ->
+        if (tur == "Tümü") {
+            liste
+        } else {
+            liste.filter { it.tur == tur }
+        }
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = emptyList()
+    )
+
+    var aramaDurumu: AramaDurumu by mutableStateOf(AramaDurumu.Bekliyor)
         private set
 
-    private var sonrakiId = 9
+    var sonAramaSorgusu: String = ""
+        private set
 
     init {
-        // En az 8 kitap, en az 3 tür; 3 başlanmamış, 3 yarım, 2 bitmiş ve puanlı
-        kitaplar.addAll(
-            listOf(
-                Kitap(1, "Nutuk", "Mustafa Kemal Atatürk", "Tarih", 600, 0, null),
-                Kitap(2, "Suç ve Ceza", "Dostoyevski", "Roman", 705, 0, null),
-                Kitap(3, "1984", "George Orwell", "Bilim Kurgu", 350, 120, null),
-                Kitap(4, "Devlet", "Platon", "Felsefe", 400, 250, null),
-                Kitap(5, "Küçük Prens", "Antoine de Saint-Exupéry", "Roman", 96, 96, 5),
-                Kitap(6, "Dönüşüm", "Franz Kafka", "Roman", 100, 100, 4),
-                Kitap(7, "Fahrenheit 451", "Ray Bradbury", "Bilim Kurgu", 208, 100, null),
-                Kitap(8, "Savaş ve Barış", "Lev Tolstoy", "Roman", 1225, 0, null)
-            )
-        )
-    }
-
-    fun turSec(tur: String) {
-        seciliTur = tur
-    }
-
-    fun kitapBul(id: Int): Kitap? {
-        return kitaplar.find { it.id == id }
-    }
-
-    fun kitapEkle(ad: String, yazar: String, tur: String, sayfaSayisi: Int): Int {
-        val yeniId = sonrakiId++
-        val yeniKitap = Kitap(
-            id = yeniId,
-            ad = ad,
-            yazar = yazar,
-            tur = tur,
-            sayfaSayisi = sayfaSayisi,
-            okunanSayfa = 0,
-            puan = null
-        )
-        kitaplar.add(yeniKitap)
-        return yeniId
-    }
-
-    fun okunanSayfaGuncelle(id: Int, yeniOkunan: Int) {
-        val sira = kitaplar.indexOfFirst { it.id == id }
-        if (sira != -1) {
-            val eski = kitaplar[sira]
-            val okunduMuYeni = yeniOkunan == eski.sayfaSayisi
-            val yeniPuan = if (okunduMuYeni) eski.puan else null
-            kitaplar[sira] = eski.copy(
-                okunanSayfa = yeniOkunan,
-                puan = yeniPuan
-            )
-        }
-    }
-
-    fun puanVer(id: Int, puan: Int) {
-        val sira = kitaplar.indexOfFirst { it.id == id }
-        if (sira != -1) {
-            val eski = kitaplar[sira]
-            if (eski.okunanSayfa == eski.sayfaSayisi) {
-                kitaplar[sira] = eski.copy(puan = puan)
+        viewModelScope.launch {
+            if (dao.kitapSayisiGetir() == 0) {
+                dao.kitapEkle(KitapKaydi(ad = "Nutuk", yazar = "Mustafa Kemal Atatürk", tur = "Tarih", sayfaSayisi = 600, okunanSayfa = 0, puan = null))
+                dao.kitapEkle(KitapKaydi(ad = "Suç ve Ceza", yazar = "Dostoyevski", tur = "Roman", sayfaSayisi = 705, okunanSayfa = 0, puan = null))
+                dao.kitapEkle(KitapKaydi(ad = "1984", yazar = "George Orwell", tur = "Bilim Kurgu", sayfaSayisi = 350, okunanSayfa = 120, puan = null))
+                dao.kitapEkle(KitapKaydi(ad = "Devlet", yazar = "Platon", tur = "Felsefe", sayfaSayisi = 400, okunanSayfa = 250, puan = null))
+                dao.kitapEkle(KitapKaydi(ad = "Küçük Prens", yazar = "Antoine de Saint-Exupéry", tur = "Roman", sayfaSayisi = 96, okunanSayfa = 96, puan = 5))
+                dao.kitapEkle(KitapKaydi(ad = "Dönüşüm", yazar = "Franz Kafka", tur = "Roman", sayfaSayisi = 100, okunanSayfa = 100, puan = 4))
+                dao.kitapEkle(KitapKaydi(ad = "Fahrenheit 451", yazar = "Ray Bradbury", tur = "Bilim Kurgu", sayfaSayisi = 208, okunanSayfa = 100, puan = null))
+                dao.kitapEkle(KitapKaydi(ad = "Savaş ve Barış", yazar = "Lev Tolstoy", tur = "Roman", sayfaSayisi = 1225, okunanSayfa = 0, puan = null))
             }
         }
     }
 
-    fun kitapSil(id: Int) {
-        kitaplar.removeAll { it.id == id }
+    fun turSec(tur: String) {
+        viewModelScope.launch {
+            ayarDeposu.seciliTurKaydet(tur)
+        }
+    }
+
+    fun kitapEkle(
+        ad: String,
+        yazar: String,
+        tur: String,
+        sayfaSayisi: Int,
+        openLibraryAnahtari: String? = null,
+        onTamamlandi: (Int) -> Unit = {}
+    ) {
+        viewModelScope.launch {
+            if (openLibraryAnahtari != null) {
+                val mevcut = dao.openLibraryAnahtariIleBul(openLibraryAnahtari)
+                if (mevcut != null) {
+                    onTamamlandi(mevcut.id)
+                    return@launch
+                }
+            }
+            val yeniKayit = KitapKaydi(
+                ad = ad,
+                yazar = yazar,
+                tur = tur,
+                sayfaSayisi = sayfaSayisi,
+                okunanSayfa = 0,
+                puan = null,
+                openLibraryAnahtari = openLibraryAnahtari
+            )
+            val yeniId = dao.kitapEkle(yeniKayit).toInt()
+            onTamamlandi(yeniId)
+        }
+    }
+
+    fun okunanSayfaGuncelle(kitap: KitapKaydi, yeniOkunan: Int) {
+        viewModelScope.launch {
+            val okunduMuYeni = yeniOkunan == kitap.sayfaSayisi
+            val yeniPuan = if (okunduMuYeni) kitap.puan else null
+            val guncel = kitap.copy(
+                okunanSayfa = yeniOkunan,
+                puan = yeniPuan
+            )
+            dao.kitapGuncelle(guncel)
+        }
+    }
+
+    fun puanVer(kitap: KitapKaydi, puan: Int) {
+        viewModelScope.launch {
+            if (kitap.okunanSayfa == kitap.sayfaSayisi) {
+                val guncel = kitap.copy(puan = puan)
+                dao.kitapGuncelle(guncel)
+            }
+        }
+    }
+
+    fun kitapSil(kitap: KitapKaydi) {
+        viewModelScope.launch {
+            dao.kitapSil(kitap)
+        }
+    }
+
+    fun kitapAra(sorgu: String) {
+        val temizSorgu = sorgu.trim()
+        if (temizSorgu.length < 2) return
+        sonAramaSorgusu = temizSorgu
+        aramaDurumu = AramaDurumu.Yukleniyor
+        viewModelScope.launch {
+            try {
+                val yanit = AgIstemcisi.servis.kitapAra(temizSorgu)
+                aramaDurumu = AramaDurumu.Basarili(yanit.sonuclar)
+            } catch (e: IOException) {
+                aramaDurumu = AramaDurumu.Hata("Bağlantı kurulamadı. Lütfen internet bağlantınızı kontrol edin.")
+            } catch (e: HttpException) {
+                aramaDurumu = AramaDurumu.Hata("İstek hatalı (kod ${e.code()}).")
+            } catch (e: SerializationException) {
+                aramaDurumu = AramaDurumu.Hata("Beklenmeyen yanıt formatı.")
+            } catch (e: Exception) {
+                aramaDurumu = AramaDurumu.Hata("Bir hata oluştu: ${e.localizedMessage ?: "Bilinmeyen hata"}")
+            }
+        }
+    }
+
+    fun tekrarDene() {
+        if (sonAramaSorgusu.isNotBlank()) {
+            kitapAra(sonAramaSorgusu)
+        }
     }
 }
