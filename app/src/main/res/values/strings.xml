@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kitaplığım</string>
-    <string name="oduy_kimlik">BPR251 Ödev 2 | Mehmet Cem Erkan | 250053439</string>
+    <string name="oduy_kimlik">BPR251 Ödev 3 | Mehmet Cem Erkan | 250053439</string>
     <string name="tumu">Tümü</string>
     <string name="kitap_ekle">Kitap Ekle</string>
+    <string name="kitap_bul_buton">Kitap Bul</string>
     <string name="ozet_metni">%1$d kitap · %2$d okundu · %3$d sayfa okundu</string>
     <string name="bos_liste">Bu seçimde kitap yok.</string>
     <string name="henuz_baslanmadi">Henüz başlanmadı</string>
@@ -30,4 +31,21 @@
     <string name="geri">Geri</string>
     <string name="detay_baslik">Kitap Detayı</string>
     <string name="yeni_kitap_baslik">Yeni Kitap Ekle</string>
+    <string name="kitap_bul_baslik">Kitap Bul (Open Library)</string>
+    <string name="kitap_arama_label">Kitap veya Yazar Ara</string>
+    <string name="ara">Ara</string>
+    <string name="arama_bekliyor_mesaj">Arama yapmak için bir kitap veya yazar adı girin.</string>
+    <string name="sonuc_bulunamadi">Sonuç bulunamadı.</string>
+    <string name="kitaplikta_var">✓ Kitaplığında</string>
+    <string name="kitapliga_ekle">Kitaplığa Ekle</string>
+    <string name="kitapliga_ekle_baslik">Kitaplığa Ekle</string>
+    <string name="ekle_dialog_aciklama">«%1$s» kitabının toplam sayfa sayısını girin:</string>
+    <string name="tekrar_dene">Tekrar Dene</string>
+    <string name="yazar_label">Yazar: %1$s</string>
+    <string name="yil_label">İlk Yayın Yılı: %1$s</string>
+    <string name="silme_onayi_baslik">Kitabı Sil</string>
+    <string name="silme_onayi_mesaj">«%1$s» kitaplığınızdan silinsin mi?</string>
+    <string name="iptal">İptal</string>
+    <string name="ekle">Ekle</string>
+    <string name="diger">Diğer</string>
 </resources>

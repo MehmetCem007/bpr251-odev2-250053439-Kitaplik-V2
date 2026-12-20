@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.mehmetcemerkan.bpr251_odev2_250053439.ekranlar.DetayEkrani
 import com.mehmetcemerkan.bpr251_odev2_250053439.ekranlar.EkleEkrani
+import com.mehmetcemerkan.bpr251_odev2_250053439.ekranlar.KitapBulEkrani
 import com.mehmetcemerkan.bpr251_odev2_250053439.ekranlar.ListeEkrani
 
 @Composable
@@ -26,6 +27,9 @@ fun KitapligimNavHost(
                 },
                 onEkleTiklandi = {
                     navController.navigate(EkleRota)
+                },
+                onKitapBulTiklandi = {
+                    navController.navigate(KitapBulRota)
                 }
             )
         }
@@ -52,6 +56,14 @@ fun KitapligimNavHost(
                     navController.navigate(DetayRota(kitapId = yeniId)) {
                         popUpTo<ListeRota> { inclusive = false }
                     }
+                }
+            )
+        }
+        composable<KitapBulRota> {
+            KitapBulEkrani(
+                viewModel = viewModel,
+                onGeri = {
+                    navController.popBackStack()
                 }
             )
         }

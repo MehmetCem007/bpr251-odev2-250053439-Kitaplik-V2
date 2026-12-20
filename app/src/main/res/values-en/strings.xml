@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">My Library</string>
-    <string name="oduy_kimlik">BPR251 Homework 2 | Mehmet Cem Erkan | 250053439</string>
+    <string name="oduy_kimlik">BPR251 Homework 3 | Mehmet Cem Erkan | 250053439</string>
     <string name="tumu">All</string>
     <string name="kitap_ekle">Add Book</string>
+    <string name="kitap_bul_buton">Find Books</string>
     <string name="ozet_metni">%1$d books · %2$d read · %3$d pages read</string>
     <string name="bos_liste">No books found in this selection.</string>
     <string name="henuz_baslanmadi">Not started yet</string>
@@ -30,4 +31,21 @@
     <string name="geri">Back</string>
     <string name="detay_baslik">Book Details</string>
     <string name="yeni_kitap_baslik">Add New Book</string>
+    <string name="kitap_bul_baslik">Find Books (Open Library)</string>
+    <string name="kitap_arama_label">Search Book or Author</string>
+    <string name="ara">Search</string>
+    <string name="arama_bekliyor_mesaj">Enter a book title or author to search.</string>
+    <string name="sonuc_bulunamadi">No results found.</string>
+    <string name="kitaplikta_var">✓ In Library</string>
+    <string name="kitapliga_ekle">Add to Library</string>
+    <string name="kitapliga_ekle_baslik">Add to Library</string>
+    <string name="ekle_dialog_aciklama">Enter page count for «%1$s»:</string>
+    <string name="tekrar_dene">Try Again</string>
+    <string name="yazar_label">Author: %1$s</string>
+    <string name="yil_label">First Published: %1$s</string>
+    <string name="silme_onayi_baslik">Delete Book</string>
+    <string name="silme_onayi_mesaj">Remove «%1$s» from library?</string>
+    <string name="iptal">Cancel</string>
+    <string name="ekle">Add</string>
+    <string name="diger">Other</string>
 </resources>
