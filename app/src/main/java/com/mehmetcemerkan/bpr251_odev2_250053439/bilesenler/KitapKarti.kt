@@ -20,12 +20,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mehmetcemerkan.bpr251_odev2_250053439.Kitap
 import com.mehmetcemerkan.bpr251_odev2_250053439.R
+import com.mehmetcemerkan.bpr251_odev2_250053439.veri.KitapKaydi
 
 @Composable
 fun KitapKarti(
-    kitap: Kitap,
+    kitap: KitapKaydi,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -106,12 +106,12 @@ fun KitapKartiPreview() {
     MaterialTheme {
         Column(modifier = Modifier.padding(16.dp)) {
             KitapKarti(
-                kitap = Kitap(1, "1984", "George Orwell", "Bilim Kurgu", 350, 120, null),
+                kitap = KitapKaydi(1, "1984", "George Orwell", "Bilim Kurgu", 350, 120, null),
                 onClick = {}
             )
             Spacer(modifier = Modifier.height(8.dp))
             KitapKarti(
-                kitap = Kitap(2, "Küçük Prens", "Antoine de Saint-Exupéry", "Roman", 96, 96, 5),
+                kitap = KitapKaydi(2, "Küçük Prens", "Antoine de Saint-Exupéry", "Roman", 96, 96, 5),
                 onClick = {}
             )
         }

@@ -2,7 +2,6 @@ package com.mehmetcemerkan.bpr251_odev2_250053439.ekranlar
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,7 +53,7 @@ fun EkleEkrani(
     var seciliTur by rememberSaveable { mutableStateOf("Roman") }
     var sayfaHatasi by rememberSaveable { mutableStateOf(false) }
 
-    val mevcutturler = listOf("Roman", "Tarih", "Bilim Kurgu", "Felsefe", "Kişisel Gelişim")
+    val mevcutturler = listOf("Roman", "Tarih", "Bilim Kurgu", "Felsefe", "Kişisel Gelişim", "Diğer")
 
     Scaffold(
         modifier = modifier,
@@ -163,13 +162,15 @@ fun EkleEkrani(
                     val sayi = sayfaSayisiMetni.toIntOrNull()
                     if (sayi != null && sayi in 1..5000) {
                         sayfaHatasi = false
-                        val yeniId = viewModel.kitapEkle(
+                        viewModel.kitapEkle(
                             ad = ad.trim(),
                             yazar = yazar.trim(),
                             tur = seciliTur,
-                            sayfaSayisi = sayi
+                            sayfaSayisi = sayi,
+                            onTamamlandi = { yeniId ->
+                                onKitapEklendi(yeniId)
+                            }
                         )
-                        onKitapEklendi(yeniId)
                     } else {
                         sayfaHatasi = true
                     }

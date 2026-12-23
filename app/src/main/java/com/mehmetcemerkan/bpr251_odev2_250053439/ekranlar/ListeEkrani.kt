@@ -14,11 +14,13 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -26,12 +28,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mehmetcemerkan.bpr251_odev2_250053439.KitapViewModel
 import com.mehmetcemerkan.bpr251_odev2_250053439.R
 import com.mehmetcemerkan.bpr251_odev2_250053439.bilesenler.KitapKarti
@@ -42,18 +46,16 @@ fun ListeEkrani(
     viewModel: KitapViewModel,
     onKitapSecildi: (Int) -> Unit,
     onEkleTiklandi: () -> Unit,
+    onKitapBulTiklandi: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val seciliTur = viewModel.seciliTur
-    val tumKitaplar = viewModel.kitaplar
+    val seciliTur by viewModel.seciliTurFlow.collectAsStateWithLifecycle()
+    val tumKitaplar by viewModel.tumKitaplarFlow.collectAsStateWithLifecycle()
+    val filtrelenmisKitaplar by viewModel.filtrelenmisKitaplarFlow.collectAsStateWithLifecycle()
 
-    val tumTurler = listOf(stringResource(R.string.tumu)) + tumKitaplar.map { it.tur }.distinct()
-
-    val filtrelenmisKitaplar = if (seciliTur == stringResource(R.string.tumu)) {
-        tumKitaplar
-    } else {
-        tumKitaplar.filter { it.tur == seciliTur }
-    }
+    val varsayilanTurler = listOf("Roman", "Tarih", "Bilim Kurgu", "Felsefe", "Kişisel Gelişim", "Diğer")
+    val dinamikTurler = (varsayilanTurler + tumKitaplar.map { it.tur }).distinct()
+    val tumTurler = listOf(stringResource(R.string.tumu)) + dinamikTurler
 
     val toplamKitap = filtrelenmisKitaplar.size
     val okunanKitap = filtrelenmisKitaplar.count { it.okunduMu }
@@ -64,9 +66,18 @@ fun ListeEkrani(
         topBar = {
             TopAppBar(
                 title = { Text(text = stringResource(R.string.app_name)) },
+                actions = {
+                    IconButton(onClick = onKitapBulTiklandi) {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = stringResource(R.string.kitap_bul_buton)
+                        )
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    actionIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             )
         },

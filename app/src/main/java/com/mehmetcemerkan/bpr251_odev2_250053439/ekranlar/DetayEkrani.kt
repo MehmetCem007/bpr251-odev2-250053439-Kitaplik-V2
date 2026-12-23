@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -29,6 +30,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -43,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mehmetcemerkan.bpr251_odev2_250053439.KitapViewModel
 import com.mehmetcemerkan.bpr251_odev2_250053439.R
 import com.mehmetcemerkan.bpr251_odev2_250053439.bilesenler.PuanSecici
@@ -57,7 +60,10 @@ fun DetayEkrani(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val kitap = viewModel.kitapBul(kitapId)
+    val tumKitaplar by viewModel.tumKitaplarFlow.collectAsStateWithLifecycle()
+    val kitap = tumKitaplar.find { it.id == kitapId }
+
+    var silmeOnayiGoster by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier,
@@ -210,7 +216,7 @@ fun DetayEkrani(
                         onClick = {
                             val yeniSayfa = okunanSayfaGirdisi.toIntOrNull()
                             if (yeniSayfa != null && yeniSayfa in 0..kitap.sayfaSayisi) {
-                                viewModel.okunanSayfaGuncelle(kitap.id, yeniSayfa)
+                                viewModel.okunanSayfaGuncelle(kitap, yeniSayfa)
                                 hataVar = false
                             } else {
                                 hataVar = true
@@ -243,7 +249,7 @@ fun DetayEkrani(
                     seciliPuan = kitap.puan,
                     etkin = kitap.okunduMu,
                     onPuanSecildi = { yeniPuan ->
-                        viewModel.puanVer(kitap.id, yeniPuan)
+                        viewModel.puanVer(kitap, yeniPuan)
                     }
                 )
 
@@ -277,10 +283,7 @@ fun DetayEkrani(
                     Spacer(modifier = Modifier.width(16.dp))
 
                     Button(
-                        onClick = {
-                            viewModel.kitapSil(kitap.id)
-                            onKitapSilindi()
-                        },
+                        onClick = { silmeOnayiGoster = true },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.error,
                             contentColor = MaterialTheme.colorScheme.onError
@@ -295,6 +298,34 @@ fun DetayEkrani(
                         Text(text = stringResource(R.string.sil))
                     }
                 }
+            }
+
+            // Material 3 Silme Onay Penceresi (AlertDialog)
+            if (silmeOnayiGoster) {
+                AlertDialog(
+                    onDismissRequest = { silmeOnayiGoster = false },
+                    title = { Text(text = stringResource(R.string.silme_onayi_baslik)) },
+                    text = { Text(text = stringResource(R.string.silme_onayi_mesaj, kitap.ad)) },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                silmeOnayiGoster = false
+                                viewModel.kitapSil(kitap)
+                                onKitapSilindi()
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.error
+                            )
+                        ) {
+                            Text(text = stringResource(R.string.sil))
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { silmeOnayiGoster = false }) {
+                            Text(text = stringResource(R.string.iptal))
+                        }
+                    }
+                )
             }
         }
     }
