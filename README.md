@@ -9,7 +9,7 @@
 - Öğrenci No: 250053439
 - Program: Bilgisayar Programcılığı
 - GitHub Kullanıcı Adı: MehmetCem007
-- GitHub Repo Linki: https://github.com/MehmetCem007/bpr251-odev3-250053439
+- GitHub Repo Linki: https://github.com/MehmetCem007/bpr251-odev3-250053439-Kitaplik-V3
 
 ## Proje Hakkında ve Çalıştırma Talimatları
 Bu proje, BPR 251 Mobil Uygulama Geliştirme dersi 3. Ödevi kapsamında kalıcı veri saklama (Room 3 SQLite Veritabanı & DataStore Preferences) ve internet üzerinden kitap arama (Retrofit + Kotlinx Serialization ile Open Library API) mimarisi kullanılarak geliştirilmiş Android uygulamasıdır.
